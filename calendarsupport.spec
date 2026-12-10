@@ -6,7 +6,7 @@
 %define devname %mklibname KF6CalendarSupport -d
 
 Name: calendarsupport
-Version:	26.08.3
+Version:	26.12.0
 %define is_beta %(if test `echo %{version} |cut -d. -f3` -ge 70; then echo -n 1; else echo -n 0; fi)
 %if %{is_beta}
 %define ftpdir unstable
@@ -41,7 +41,6 @@ BuildRequires: cmake(KF6KIO)
 BuildRequires: cmake(KF6Mime)
 BuildRequires: cmake(KPim6AkonadiMime)
 BuildRequires: cmake(KF6Codecs)
-BuildRequires: cmake(KPim6CalendarUtils)
 BuildRequires: cmake(KF6CalendarCore)
 BuildRequires: cmake(KPim6IdentityManagementCore)
 BuildRequires: cmake(KF6Holidays)
@@ -55,6 +54,8 @@ BuildRequires: sasl-devel
 # For QCH format docs
 BuildRequires: doxygen
 BuildRequires: qt6-qttools-assistant
+BuildRequires:	cmake(KF6TextTemplate)
+BuildRequires:	cmake(KPim6GrantleeTheme)
 %rename plasma6-calendarsupport
 
 BuildSystem:	cmake
